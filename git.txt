@@ -1,0 +1,270 @@
+*************Git Fundamentals************
+
+1. Working Diretory: Its a folder where your code resides.
+
+2. Local Repository: Its a local folder located in your system which track
+your code files based on git VCS.
+when your folder becomes local repo?
+    when in your working directory you run command: git init
+    that inialized empty repo to that folder and
+    creates one hidden folder .git that keep track of your all files
+    so now its local Repository.
+
+3. By default when you create new files it will be in your working directory
+
+4. now when you run git add command then it added to your staging area.
+    staging means index it.
+
+5. when you commit it added to your local Repository.
+
+6. remote Repository: its a folder which is online which can be private or public as per 
+organizations req. This link you can share for access to others.
+    remote repo we can create on some online DVCS like BitBucket/ Github 
+
+How to Start working with this?
+
+1. Download Git to your system.
+for Linux users can Download using sudo apt install git
+
+2. Windows user: you can Download one git software directly from browser and you can install.
+
+https://git-scm.com/downloads
+
+download git install the same: once installed successfully check version.
+
+open normal cmd: git --version
+or else right click anywhere and open gitbash: git --version
+
+Git Bash is the bash terminal provided by Git itself to run git commands.
+
+
+
+
+
+Let's Create one folder to understand Git Basics.
+
+open Gitbash where you want to open to create your project.
+create folder: mkdir sample
+move to the folder: cd sample
+Let's create file: echo "Hello From Git...!" > file.txt
+check file created or not: ls
+let's make this as github repo: git init
+to verify: ls -a (you can see .git hidden folder created)
+let's check the Git status: git status
+now you can see one file is untracked to track run add command.
+so: git add file.txt
+then again check status: git status (you can see file tracking started)
+to unstage: git rm --cached file.txt (it will removed from tracking)
+git status (it will look like untracked)
+stage it: git add file.txt
+verify the status: git status 
+make some changes to this file and then save
+-- git status (you can see modified changes not staged)
+-- to remove that modification: git restore file.txt
+(it will remove extra changes from file and keep only staged content)
+
+let's make some changes again.
+-- echo "another line added">>file.txt
+(> will create new file or override the existing file
+>> will create new file if exist then update the file)
+
+-- check status again : git status
+-- stage it -- git add file.txt
+
+Let's commit: 
+    git commit -m "feature1 completed"
+
+** If your are doing this for the very first time may be you can see the identity error
+Git wants to know who you are??
+
+for that we required our account on Github to tell your identity to Git.
+
+Open Github.com and create account.
+
+for setting up configuration:
+
+git config --global user.name "sonam-niit"
+git config --global user.email "sonam@gmail.com"
+
+git config --global --list
+(if you can see your config means its configured)
+
+Now try to commit again:
+    git commit -m "feature1 completed"
+
+    then check the commit status: git log
+to see comments in oneline: git log --oneline
+
+Now to push them on Remote Repo: go to github account
+click new --> create new repo -- give repo name -- description -- create
+
+Once repo created  now again go back to your bash.
+
+change master branch to main: git branch -M main
+
+To tell local repo to push your code to remote we need to set remote Origin:
+
+git remote add origin https://github.com/sonam-niit/sample-git-demo.git
+
+once origin set push: git push -u origin main
+(-u for setting up upstream branch)
+
+this you need to set once and then when you do git push
+it will push to the main branch.
+
+when you run push command you need authentication
+select browser authentication and then it will redirect you to browser
+enter your credentials once it is authenticated it will push codes into remote repo.
+
+Now let's directly go to your repo and click on create read me
+
+add below code (just dummy code)
+--------------------------------------------
+# First Sample Project
+
+## Basic Git command Exection
+
+#### Stage File
+```bash
+  git add file.txt
+```
+#### Commit file to Local Repository
+```bash
+  git commit -m "first commit"
+```
+
+just click on commit read commit message and verify and commit.
+
+Now your remote repo is one step ahead then local repo.
+If I create one more file to my local repo and try to push what happen?
+
+echo "testing file" > file2.txt
+
+git add file2.txt
+
+git commit -m "another file added"
+
+git push
+
+(here you will see some error because both repo not at same commit level)
+
+to make them level run below command.
+
+------------------------------------------------------------
+git fetch: just collect updates, don't touch your files
+-- download new commits, download new branches and tags from remote repo
+-- updates your local tracking branches but doesn't merge them into working 
+branch
+-- your local files stay exactly as same
+
+git pull: fetch + merge
+-- first do fetch to get updates from remote
+-- then automatically merges the changes to current branch
+-- you working files may change immediately.
+
+After this if you push you can push the code.
+
+
+
+one team leader create repo with readme and gitignore fileonce its created you can send the project link to your team membersthey will clone the repository.git clone repo-link----------------------------------------------go to repo settings --> colloboratoradd People add your team mate github usernamefind him/her and send the invite for collobarationonce he/she will approve you cna start working with them.Team member 1 will create his own branch-- git switch -c member1(write your code or just create some files)-- stage it, commit it and push to your branch-- git push origin member1(you can check in your repo another branch created)From the github itself you can create pull req send it to your leader that this feature completedyou leader will review the same and complete the merge.once the merge done others can pull the mreged code.-- git pull others can do the same thing again.
+‎Session-8-Git-Advanced/02.branch-merge.txtCopy file name to clipboard+99Lines changed: 99 additions & 0 deletionsOriginal file line numberDiff line numberDiff line change@@ -0,0 +1,99 @@create folder:  git-merge-demomove to the folder and open via git bashinitalize repo: git init create file: echo "sample file">file1.txtstage it: git add file1.txtcommit it: git commit -m "sample file added"check logs: git logchange master branch to main: git branch -M maincreate new branch: git branch logincheck available branches: git branch    (* shows the current in the list of branches)switch branch: git switch loginopen project folder in VS code and then create index.html fileadd some sample code: use short cut (! enter)save the file and then stage it and commit it.list files in login branchswitch branch to main and list files(you can see the diffrence like index.html is not present in main)if all code fine then we can merge to login branch from maingit merge login ls (you can see index.html here)check logs to see the commit status** if you create a new branch at this level then already your branch will point the headthat means if you switch to that branch then also all files reflected to your branch.git switch -c register (create the branch as well as switch to that branch)git log (you can see head point main,register at same level)ls (you can see all files reflecting)for deleting the branch move to the main branch: git switch main git branch -d register************************************************Soft Reset : by default reset command executes soft resetmeans it will change the head pointer to the one whihc is givenmeans delete the commit but keep the code in working directoryin Hard Reset the code will be removed from working directory as wellgit log --oneline and copy the hashcode where you want to movegit reset 45df7ae (i will be moved to that commit stage)the same above command if you do with --hard flag it willremove the file2.txt file from working directorycreate one file: echo "sample new">file2.txtstage it commit itreset with hashcode (put the previous commit hashcode)check ls (you can see the file in working directory)git statusagain stage itcommit it now do hard reset and then check ls************* Branch Conflict *****************let's solve bug in index.html so i am creating a branch named bugfixgit switch -c bugfixedit index.html as per the requirementgit add index.htmlgit commit -m "bug fixed in index.html"git switch mainedit index.html here as well.stage it (git add .)commit it (git commit -m "updated index")git merge (it should conflict)edit by VS code or else you can open the file and resolve manually (open conflict filekeep the changes that you want--save it -- stage it-- commit again)When you merge main with bugfix, bigfix code taken to the main code for mergethat doesn't mean bugfix and main branch will be at same head pointer.means main branch is ahead of bug fix branch after mergeto take them at same level no need to again go to bugfix branch and merge again but wecan use below command***********************************************************Git Rebase: way to move or combine commits from one branch toanother. Its mostly used to keep your commit history clear and linear.git switch bugfixgit rebase main (now both the branch at same level)-- Squash commits into onegit rebase -i HEAD~3(Squash, reorder or edit your last 3 commits)
+
+
+
+@@ -0,0 +1,99 @@
+create folder:  git-merge-demo
+move to the folder and open via git bash
+initalize repo: git init 
+create file: echo "sample file">file1.txt
+stage it: git add file1.txt
+commit it: git commit -m "sample file added"
+check logs: git log
+change master branch to main: git branch -M main
+create new branch: git branch login
+check available branches: git branch
+    (* shows the current in the list of branches)
+switch branch: git switch login
+open project folder in VS code and then create index.html file
+add some sample code: use short cut (! enter)
+save the file and then stage it and commit it.
+list files in login branch
+switch branch to main and list files
+(you can see the diffrence like index.html is not present in main)
+if all code fine then we can merge to login branch from main
+git merge login 
+ls (you can see index.html here)
+check logs to see the commit status
+
+** if you create a new branch at this level then already your branch will point the head
+that means if you switch to that branch then also all files reflected to your branch.
+
+git switch -c register (create the branch as well as switch to that branch)
+git log (you can see head point main,register at same level)
+ls (you can see all files reflecting)
+
+for deleting the branch 
+move to the main branch: git switch main 
+git branch -d register
+
+************************************************
+Soft Reset : by default reset command executes soft reset
+means it will change the head pointer to the one whihc is given
+means delete the commit but keep the code in working directory
+
+in Hard Reset the code will be removed from working directory as well
+
+git log --oneline and copy the hashcode where you want to move
+
+git reset 45df7ae (i will be moved to that commit stage)
+
+the same above command if you do with --hard flag it will
+remove the file2.txt file from working directory
+
+
+create one file: echo "sample new">file2.txt
+stage it commit it
+reset with hashcode (put the previous commit hashcode)
+
+check ls (you can see the file in working directory)
+git status
+again stage it
+commit it 
+now do hard reset and then check ls
+
+************* Branch Conflict *****************
+let's solve bug in index.html so i am creating a branch named bugfix
+
+git switch -c bugfix
+
+edit index.html as per the requirement
+
+git add index.html
+git commit -m "bug fixed in index.html"
+
+git switch main
+edit index.html here as well.
+stage it (git add .)
+commit it (git commit -m "updated index")
+
+git merge (it should conflict)
+edit by VS code or else you can open the file and resolve manually (open conflict file
+keep the changes that you want--save it -- stage it-- commit again)
+
+When you merge main with bugfix, bigfix code taken to the main code for merge
+that doesn't mean bugfix and main branch will be at same head pointer.
+
+means main branch is ahead of bug fix branch after merge
+
+to take them at same level no need to again go to bugfix branch and merge again but we
+can use below command
+
+***********************************************************
+Git Rebase: way to move or combine commits from one branch to
+another. Its mostly used to keep your commit history clear and linear.
+
+git switch bugfix
+git rebase main (now both the branch at same level)
+
+-- Squash commits into one
+git rebase -i HEAD~3
+(Squash, reorder or edit your last 3 commits)
